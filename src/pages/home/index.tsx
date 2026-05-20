@@ -200,8 +200,10 @@ export default function Home() {
       {activeRemind && (
         <View className='remind-overlay'>
           <View className='overlay-content'>
-            <Text className='overlay-time'>{activeRemind.time}</Text>
-            <Text className='overlay-title'>{activeRemind.title}</Text>
+            <View className='overlay-info'>
+              <Text className='overlay-title'>{activeRemind.title}</Text>
+              <Text className='overlay-time'>{activeRemind.time}</Text>
+            </View>
             <View className='overlay-done-btn' onClick={handleDone}>
               <Text className='overlay-done-label'>好的</Text>
             </View>
