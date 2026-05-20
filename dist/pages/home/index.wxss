@@ -1,0 +1,328 @@
+/*!************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[0].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[0].use[2]!./node_modules/resolve-url-loader/index.js!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[1].oneOf[0].use[4]!./src/pages/home/index.scss ***!
+  \************************************************************************************************************************************************************************************************************************************************************************************************************************/
+.home-container {
+  min-height: 100vh;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-header {
+  background: #F2F7EE;
+  border-bottom: 1rpx solid #D8E8CF;
+  padding: 52rpx 36rpx 36rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.header-title {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #2C2C2A;
+  letter-spacing: 0.06em;
+}
+
+.header-sub {
+  font-size: 26rpx;
+  color: #7A9E6A;
+  margin-top: 6rpx;
+  letter-spacing: 0.05em;
+}
+
+.header-badge {
+  background: #E4F0DC;
+  border: 1rpx solid #C0DD97;
+  border-radius: 20rpx;
+  padding: 14rpx 24rpx;
+  text-align: center;
+}
+
+.badge-num {
+  display: block;
+  font-size: 52rpx;
+  font-weight: bold;
+  color: #2C2C2A;
+  line-height: 1.1;
+}
+
+.badge-label {
+  display: block;
+  font-size: 24rpx;
+  color: #5F7A52;
+  margin-top: 2rpx;
+}
+
+.tab-bar {
+  display: flex;
+  background: #FFFFFF;
+  border-bottom: 2rpx solid #D8E8CF;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 30rpx;
+  color: #B4B2A9;
+  letter-spacing: 0.08em;
+  box-shadow: inset 0 -3rpx 0 0 transparent;
+}
+
+.tab-item.tab-active {
+  color: #3B6D11;
+  font-weight: 600;
+  box-shadow: inset 0 -3rpx 0 0 #639922;
+}
+
+.reminder-list {
+  flex: 1;
+  padding: 24rpx 24rpx 0;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0 160rpx;
+}
+
+.empty-icon-wrap {
+  width: 120rpx;
+  height: 120rpx;
+  background: #F2F7EE;
+  border: 2rpx solid #C0DD97;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-icon {
+  font-size: 64rpx;
+  line-height: 1;
+  color: #639922;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.empty-text {
+  font-size: 38rpx;
+  font-weight: 500;
+  color: #444441;
+  margin-top: 24rpx;
+  letter-spacing: 0.05em;
+}
+
+.empty-sub {
+  font-size: 28rpx;
+  color: #888780;
+  margin-top: 12rpx;
+  letter-spacing: 0.04em;
+}
+
+.reminder-card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 28rpx 24rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border: 1rpx solid #D8E8CF;
+}
+
+.card-left {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 20rpx;
+}
+
+.card-time {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #639922;
+  white-space: nowrap;
+  min-width: 130rpx;
+  letter-spacing: 0.02em;
+}
+
+.card-meta {
+  flex: 1;
+  padding-top: 6rpx;
+}
+
+.card-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #2C2C2A;
+  margin-bottom: 10rpx;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.tag {
+  font-size: 22rpx;
+  padding: 5rpx 14rpx;
+  border-radius: 20rpx;
+}
+
+.tag.tag-repeat {
+  background: #F2F7EE;
+  color: #5F7A52;
+  border: 1rpx solid #D8E8CF;
+}
+
+.tag.tag-preview {
+  background: #EDF7E4;
+  color: #3B6D11;
+  border: 1rpx solid #C0DD97;
+}
+
+.tag.tag-record {
+  background: #E4F0DC;
+  color: #639922;
+  border: 1rpx solid #C0DD97;
+}
+
+.card-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16rpx;
+  margin-left: 16rpx;
+}
+
+.card-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.action-btn {
+  font-size: 26rpx;
+  color: #5F7A52;
+  padding: 8rpx 4rpx;
+}
+
+.action-btn.action-delete {
+  color: #C0392B;
+}
+
+.toggle-switch {
+  width: 88rpx;
+  height: 48rpx;
+  background: #DDD;
+  border-radius: 24rpx;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.toggle-switch.toggle-on {
+  background: #639922;
+}
+
+.toggle-switch.toggle-on .toggle-thumb {
+  left: 44rpx;
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 4rpx;
+  left: 4rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background: #fff;
+  border-radius: 50%;
+  transition: left 0.2s;
+  box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.15);
+}
+
+.list-bottom-space {
+  height: 180rpx;
+}
+
+.create-btn {
+  position: fixed;
+  bottom: 52rpx;
+  left: 32rpx;
+  right: 32rpx;
+  background: #F2F7EE;
+  border: 1rpx solid #D8E8CF;
+  border-radius: 14rpx;
+  padding: 28rpx 0;
+  text-align: center;
+  z-index: 10;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.create-btn-text {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #3B6D11;
+  letter-spacing: 0.08em;
+}
+
+.remind-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.overlay-content {
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 52rpx 40rpx 80rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28rpx;
+}
+
+.overlay-replay {
+  padding: 24rpx 64rpx;
+  background: #F2F7EE;
+  border: 1rpx solid #D8E8CF;
+  border-radius: 50rpx;
+}
+
+.overlay-replay-text {
+  font-size: 32rpx;
+  color: #3B6D11;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.overlay-done-btn {
+  width: 100%;
+  background: #639922;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay-done-label {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #FFFFFF;
+  letter-spacing: 0.08em;
+}

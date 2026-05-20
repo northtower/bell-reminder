@@ -1,0 +1,335 @@
+// ===== 色值变量 =====
+$bg-panel:      #F2F7EE;
+$bg-badge:      #E4F0DC;
+$border-main:   #D8E8CF;
+$border-badge:  #C0DD97;
+$text-primary:  #2C2C2A;
+$text-green-dk: #3B6D11;
+$text-green-md: #5F7A52;
+$text-green-lt: #7A9E6A;
+$text-inactive: #B4B2A9;
+$text-empty:    #444441;
+$text-empty-sub:#888780;
+$accent:        #639922;
+
+.home-container {
+  min-height: 100vh;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+}
+
+// ===== 顶部面板 =====
+.home-header {
+  background: $bg-panel;
+  border-bottom: 1px solid $border-main;
+  padding: 52px 36px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.header-title {
+  font-size: 48px;
+  font-weight: bold;
+  color: $text-primary;
+  letter-spacing: 0.06em;
+}
+
+.header-sub {
+  font-size: 26px;
+  color: $text-green-lt;
+  margin-top: 6px;
+  letter-spacing: 0.05em;
+}
+
+// 今日提醒 Badge
+.header-badge {
+  background: $bg-badge;
+  border: 1px solid $border-badge;
+  border-radius: 20px;
+  padding: 14px 24px;
+  text-align: center;
+}
+
+.badge-num {
+  display: block;
+  font-size: 52px;
+  font-weight: bold;
+  color: $text-primary;
+  line-height: 1.1;
+}
+
+.badge-label {
+  display: block;
+  font-size: 24px;
+  color: $text-green-md;
+  margin-top: 2px;
+}
+
+// ===== Tab 栏（经典下划线样式）=====
+.tab-bar {
+  display: flex;
+  background: #FFFFFF;
+  border-bottom: 2px solid $border-main;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 24px 0;
+  font-size: 30px;
+  color: $text-inactive;
+  letter-spacing: 0.08em;
+  // 用 box-shadow 模拟下划线，避免 margin 负值问题
+  box-shadow: inset 0 -3px 0 0 transparent;
+
+  &.tab-active {
+    color: $text-green-dk;
+    font-weight: 600;
+    box-shadow: inset 0 -3px 0 0 $accent;
+  }
+}
+
+// ===== 列表区 =====
+.reminder-list {
+  flex: 1;
+  padding: 24px 24px 0;
+}
+
+// 空态
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120px 0 160px;
+}
+
+.empty-icon-wrap {
+  width: 120px;
+  height: 120px;
+  background: $bg-panel;
+  border: 2px solid $border-badge;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-icon {
+  font-size: 64px;
+  line-height: 1;
+  color: $accent;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.empty-text {
+  font-size: 38px;
+  font-weight: 500;
+  color: $text-empty;
+  margin-top: 24px;
+  letter-spacing: 0.05em;
+}
+
+.empty-sub {
+  font-size: 28px;
+  color: $text-empty-sub;
+  margin-top: 12px;
+  letter-spacing: 0.04em;
+}
+
+// 提醒卡片
+.reminder-card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 28px 24px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border: 1px solid $border-main;
+}
+
+.card-left {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.card-time {
+  font-size: 48px;
+  font-weight: bold;
+  color: $accent;
+  white-space: nowrap;
+  min-width: 130px;
+  letter-spacing: 0.02em;
+}
+
+.card-meta {
+  flex: 1;
+  padding-top: 6px;
+}
+
+.card-title {
+  display: block;
+  font-size: 32px;
+  font-weight: 500;
+  color: $text-primary;
+  margin-bottom: 10px;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  font-size: 22px;
+  padding: 5px 14px;
+  border-radius: 20px;
+
+  &.tag-repeat  { background: $bg-panel; color: $text-green-md; border: 1px solid $border-main; }
+  &.tag-preview { background: #EDF7E4; color: $text-green-dk; border: 1px solid $border-badge; }
+  &.tag-record  { background: $bg-badge; color: $accent; border: 1px solid $border-badge; }
+}
+
+.card-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 16px;
+  margin-left: 16px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.action-btn {
+  font-size: 26px;
+  color: $text-green-md;
+  padding: 8px 4px;
+
+  &.action-delete { color: #C0392B; }
+}
+
+// 开关
+.toggle-switch {
+  width: 88px;
+  height: 48px;
+  background: #DDD;
+  border-radius: 24px;
+  position: relative;
+  transition: background 0.2s;
+
+  &.toggle-on {
+    background: $accent;
+
+    .toggle-thumb { left: 44px; }
+  }
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  border-radius: 50%;
+  transition: left 0.2s;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.list-bottom-space { height: 180px; }
+
+// ===== 新建按钮（规范：View 不用 button）=====
+.create-btn {
+  position: fixed;
+  bottom: 52px;
+  left: 32px;
+  right: 32px;
+  background: $bg-panel;
+  border: 1px solid $border-main;
+  border-radius: 14px;
+  padding: 28px 0;
+  text-align: center;
+  z-index: 10;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.create-btn-text {
+  font-size: 32px;
+  font-weight: 500;
+  color: $text-green-dk;
+  letter-spacing: 0.08em;
+}
+
+// ===== 提醒浮层 =====
+.remind-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.overlay-content {
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 32px 32px 0 0;
+  padding: 60px 40px 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.overlay-time {
+  font-size: 80px;
+  font-weight: bold;
+  color: $accent;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+.overlay-title {
+  font-size: 40px;
+  font-weight: 500;
+  color: $text-primary;
+  letter-spacing: 0.05em;
+  margin-bottom: 24px;
+}
+
+// 好的按钮：与"新建提醒"一致，浅绿底 + 深绿文字
+.overlay-done-btn {
+  width: 100%;
+  background: $bg-panel;
+  border: 1px solid $border-main;
+  border-radius: 14px;
+  padding: 28px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.overlay-done-label {
+  font-size: 36px;
+  font-weight: 500;
+  color: $text-green-dk;
+  letter-spacing: 0.08em;
+}

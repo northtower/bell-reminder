@@ -1,0 +1,266 @@
+// ===== 色值变量 =====
+$bg-panel:      #F2F7EE;
+$bg-badge:      #E4F0DC;
+$border-main:   #D8E8CF;
+$border-badge:  #C0DD97;
+$text-primary:  #2C2C2A;
+$text-green-dk: #3B6D11;
+$text-green-md: #5F7A52;
+$text-green-lt: #7A9E6A;
+$text-inactive: #B4B2A9;
+$accent:        #639922;
+
+.create-container {
+  background: #F8FAF6;
+  min-height: 100vh;
+  padding: 28px;
+}
+
+// ===== 卡片区块 =====
+.section {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 36px 32px;
+  margin-bottom: 20px;
+  border: 1px solid $border-main;
+}
+
+.section-label {
+  display: block;
+  font-size: 32px;
+  font-weight: 500;
+  color: $text-primary;
+  margin-bottom: 22px;
+  letter-spacing: 0.04em;
+
+  &.no-mb { margin-bottom: 0; }
+}
+
+// 行内标题 + Switch
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.row-desc {
+  display: block;
+  font-size: 26px;
+  color: $text-green-md;
+  margin-top: 6px;
+  letter-spacing: 0.03em;
+}
+
+// ===== 名称输入 =====
+.input-field {
+  background: $bg-panel;
+  border-radius: 12px;
+  padding: 0px 20px;
+  font-size: 28px;
+  color: $text-primary;
+  border: 1px solid $border-main;
+  width: 100%;
+  line-height: 1;
+}
+
+// ===== 时间选择器 =====
+.time-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 12px 0 4px;
+}
+
+.time-field-input {
+  width: 150px;
+  height: 110px;
+  background: $bg-panel;
+  border: 1px solid $border-badge;
+  border-radius: 14px;
+  text-align: center;
+  font-size: 60px;
+  font-weight: bold;
+  color: $accent;
+  padding: 0 8px;
+}
+
+.time-colon {
+  font-size: 60px;
+  font-weight: bold;
+  color: $accent;
+  line-height: 1;
+}
+
+// ===== 重复选项 =====
+.repeat-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.option-chip {
+  padding: 16px 28px;
+  border-radius: 40px;
+  background: $bg-panel;
+  font-size: 28px;
+  color: $text-green-md;
+  border: 1px solid $border-main;
+
+  &.chip-active {
+    background: $bg-badge;
+    color: $text-green-dk;
+    border-color: $border-badge;
+    font-weight: 500;
+  }
+}
+
+.week-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.week-item {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $bg-panel;
+  border: 1px solid $border-main;
+  font-size: 26px;
+  color: $text-green-md;
+
+  &.week-active {
+    background: $accent;
+    border-color: $accent;
+    color: #FFFFFF;
+    font-weight: 500;
+  }
+}
+
+// ===== 录音 =====
+.record-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0;
+}
+
+.record-btn {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: $bg-panel;
+  border: 2px solid $border-badge;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  &.recording {
+    background: $bg-badge;
+    border-color: $accent;
+    animation: pulse 1s infinite;
+  }
+}
+
+.record-icon {
+  font-size: 56px;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+.record-label {
+  font-size: 24px;
+  color: $text-green-dk;
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+.record-done-row {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.record-done {
+  font-size: 28px;
+  color: $accent;
+}
+
+.play-btn {
+  padding: 12px 24px;
+  background: $bg-panel;
+  border: 1px solid $border-badge;
+  border-radius: 40px;
+  font-size: 26px;
+  color: $text-green-dk;
+}
+
+// ===== 预告提醒子选项 =====
+.setting-sub {
+  background: $bg-panel;
+  border-radius: 12px;
+  padding: 24px 20px;
+  margin-top: 22px;
+  border: 1px solid $border-main;
+}
+
+.sub-label {
+  display: block;
+  font-size: 26px;
+  color: $text-green-md;
+  margin-bottom: 16px;
+}
+
+.num-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.num-chip {
+  padding: 12px 24px;
+  border-radius: 40px;
+  background: #FFFFFF;
+  border: 1px solid $border-main;
+  font-size: 26px;
+  color: $text-green-md;
+
+  &.chip-active {
+    background: $bg-badge;
+    border-color: $border-badge;
+    color: $text-green-dk;
+    font-weight: 500;
+  }
+}
+
+// ===== 保存按钮（与新建提醒按钮一致：浅绿底 + 深绿文字）=====
+.save-btn {
+  margin: 12px 0 100px;
+  background: $bg-panel;
+  border: 1px solid $border-main;
+  border-radius: 14px;
+  padding: 28px 0;
+  text-align: center;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.save-btn-text {
+  font-size: 32px;
+  font-weight: 500;
+  color: $text-green-dk;
+  letter-spacing: 0.08em;
+}
