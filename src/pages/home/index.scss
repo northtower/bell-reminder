@@ -324,13 +324,6 @@ $accent:        #639922;
   letter-spacing: 0.05em;
 }
 
-// Autoplay 被拦截时的提示文字
-.overlay-tap-hint {
-  font-size: 28px;
-  color: $text-green-lt;
-  letter-spacing: 0.04em;
-}
-
 // 好的按钮：与"新建提醒"一致，浅绿底 + 深绿文字，加高方便点击
 .overlay-done-btn {
   width: 100%;

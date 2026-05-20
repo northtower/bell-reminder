@@ -3,7 +3,7 @@ import { View, Text, Input, ScrollView, Switch } from '@tarojs/components'
 import { useRouter } from '@tarojs/taro'
 import { useAppStore } from '../../store'
 import { generateId } from '../../utils/reminder'
-import { startRecord, stopRecord, playAudio } from '../../utils/audio'
+import { startRecord, stopRecord, playAudio, unlockAudioContext } from '../../utils/audio'
 import { safeNavigateBack, safeSetNavigationBarTitle, safeShowToast } from '../../utils/taro-safe'
 import type { Reminder, RepeatType } from '../../store/types'
 import './index.scss'
@@ -111,6 +111,8 @@ export default function CreateReminder() {
   }
 
   function handleSave() {
+    // 保存时顺便解锁 AudioContext，确保后续自动播放不被拦截
+    unlockAudioContext()
     if (!form.title.trim()) {
       safeShowToast({ title: '请填写提醒名称', icon: 'none' })
       return
