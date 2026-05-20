@@ -19,17 +19,25 @@ export function safeVibrate() {
   }
 }
 
-export function playAudio(url: string, onEnded?: () => void) {
+export function playAudio(url: string, onEnded?: () => void, onBlocked?: () => void) {
   if (isH5Env) {
     // H5 环境：用原生 Audio，支持 blob URL 和普通 URL
     if (h5Audio) {
+      h5Audio.onended = null
       h5Audio.pause()
       h5Audio.src = ''
     }
     h5Audio = new Audio(url)
     if (onEnded) h5Audio.onended = onEnded
     h5Audio.onerror = (e) => console.error('H5播放失败', e)
-    h5Audio.play().catch((e) => console.error('H5播放失败', e))
+    h5Audio.play().catch((e) => {
+      if (e && e.name === 'NotAllowedError') {
+        // 浏览器 Autoplay Policy 拦截，通知调用方
+        if (onBlocked) onBlocked()
+      } else {
+        console.error('H5播放失败', e)
+      }
+    })
   } else {
     // 小程序不支持 H5 录制的 base64 Data URL，需用 wxfile:// 或网络地址
     if (!url || url.startsWith('data:') || url.startsWith('blob:')) {

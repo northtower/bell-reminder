@@ -14,11 +14,15 @@ export default function Home() {
   const { reminders, deleteReminder, toggleReminder, addLog } = useAppStore()
   const [activeTab, setActiveTab] = useState<FilterTab>('today')
   const [activeRemind, setActiveRemind] = useState<Reminder | null>(null)
+  // 浏览器 Autoplay 被拦截时为 true，提示用户点击解锁
+  const [audioBlocked, setAudioBlocked] = useState(false)
   const firedRef = useRef<Set<string>>(new Set())
   // 循环播放的 timer ref
   const loopTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   // 标记当前循环是否仍然活跃，stopLoop 时置 false，防止 onEnded 回调继续调度
   const loopActiveRef = useRef<boolean>(false)
+  // 待解锁后执行的播放动作
+  const pendingPlayRef = useRef<Reminder | null>(null)
 
   const todayList = getTodayReminders(reminders)
   const displayList = activeTab === 'today' ? todayList : reminders
@@ -68,17 +72,26 @@ export default function Home() {
   // 开始循环播放：播完后等 1.5 秒再播，每轮先检查 loopActiveRef
   const startLoop = useCallback((r: Reminder) => {
     loopActiveRef.current = true
+    pendingPlayRef.current = null
+
     function playOnce() {
-      // 若已被 stopLoop 取消，直接退出
       if (!loopActiveRef.current) return
       if (r.voiceUrl) {
-        playAudio(r.voiceUrl, () => {
-          if (!loopActiveRef.current) return
-          loopTimerRef.current = setTimeout(playOnce, 1500)
-        })
+        playAudio(
+          r.voiceUrl,
+          () => {
+            // 播放结束回调：继续下一轮
+            if (!loopActiveRef.current) return
+            loopTimerRef.current = setTimeout(playOnce, 1500)
+          },
+          () => {
+            // 被浏览器 Autoplay Policy 拦截：提示用户点击解锁
+            pendingPlayRef.current = r
+            setAudioBlocked(true)
+          },
+        )
       } else {
         speakTTS(r.title)
-        // TTS 无法精确知道何时播完，固定等 4 秒后再播
         loopTimerRef.current = setTimeout(() => {
           if (!loopActiveRef.current) return
           playOnce()
@@ -87,6 +100,15 @@ export default function Home() {
     }
     playOnce()
   }, [])
+
+  // 用户点击浮层解锁音频（解决 Autoplay Policy 拦截）
+  function handleUnlockPlay() {
+    if (!pendingPlayRef.current) return
+    setAudioBlocked(false)
+    const r = pendingPlayRef.current
+    pendingPlayRef.current = null
+    startLoop(r)
+  }
 
   function triggerRemind(r: Reminder) {
     setActiveRemind(r)
@@ -109,6 +131,8 @@ export default function Home() {
   function handleDone() {
     if (!activeRemind) return
     stopLoop()
+    setAudioBlocked(false)
+    pendingPlayRef.current = null
     addLog({
       id: generateId(),
       reminderId: activeRemind.id,
@@ -198,13 +222,16 @@ export default function Home() {
       </View>
 
       {activeRemind && (
-        <View className='remind-overlay'>
+        <View className='remind-overlay' onClick={audioBlocked ? handleUnlockPlay : undefined}>
           <View className='overlay-content'>
             <View className='overlay-info'>
-              <Text className='overlay-title'>{activeRemind.title}</Text>
               <Text className='overlay-time'>{activeRemind.time}</Text>
+              <Text className='overlay-title'>{activeRemind.title}</Text>
             </View>
-            <View className='overlay-done-btn' onClick={handleDone}>
+            {audioBlocked && (
+              <Text className='overlay-tap-hint'>点击屏幕开始播放</Text>
+            )}
+            <View className='overlay-done-btn' onClick={audioBlocked ? undefined : handleDone}>
               <Text className='overlay-done-label'>好的</Text>
             </View>
           </View>
