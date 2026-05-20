@@ -1,6 +1,8 @@
 import { defineConfig } from '@tarojs/cli'
 
 const isH5 = process.env.TARO_ENV === 'h5'
+// GitHub Pages 部署在 /<repo>/ 子路径下，需要匹配 publicPath
+const publicPath = process.env.PUBLIC_PATH || '/'
 
 export default defineConfig({
   projectName: 'bell-reminder',
@@ -45,7 +47,7 @@ export default defineConfig({
     },
   },
   h5: {
-    publicPath: '/',
+    publicPath,
     staticDirectory: 'static',
     esnextModules: ['taro-ui'],
     postcss: {
