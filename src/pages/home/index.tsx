@@ -20,8 +20,11 @@ export default function Home() {
   // 标记当前循环是否仍然活跃，stopLoop 时置 false，防止 onEnded 回调继续调度
   const loopActiveRef = useRef<boolean>(false)
 
-  const todayList = getTodayReminders(reminders)
-  const displayList = activeTab === 'today' ? todayList : reminders
+  const sortByTime = (list: Reminder[]) =>
+    [...list].sort((a, b) => a.time.localeCompare(b.time))
+
+  const todayList = sortByTime(getTodayReminders(reminders))
+  const displayList = activeTab === 'today' ? todayList : sortByTime(reminders)
 
   useEffect(() => {
     function tick() {
